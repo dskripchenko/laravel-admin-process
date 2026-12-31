@@ -57,3 +57,26 @@ return [
     'journal_limit' => 200, // latest journal entries on the page
 ];
 ```
+
+## 5. 顶栏指示器与吉祥物
+
+等待运维人员处理的实例，只有主动去看的人才会发现。因此本包把未关闭的 incident
+显示在面板顶栏：达到 `health.incidents.warning`（默认 1）时为警告，达到
+`health.incidents.failing`（默认 10）时为错误，阈值与健康检查相同。没有
+incident 时，面板会隐藏该指示器。点击进入 **Process incidents**；已关闭的
+incident 不再计入。
+
+只有拥有 `admin.process.incidents.view` 权限的人能看到它。对其他人，本包返回
+`ok`，也不会为他们查询引擎。
+
+前端插件可在面板的 `status:change` 事件中收到键 `admin.process`（core 1.85
+及以上）。若安装了[吉祥物](https://github.com/dskripchenko/laravel-admin-mascot)，
+状态不是 `ok` 时角色会戴上徽标（除非管理员关闭了这一反应），点击后打开的菜单中
+会出现“等待操作员”。吉祥物在 `composer.json` 中只是建议（`suggest`），不是依赖：
+没有它时什么都不会改变。
+
+```php
+// config/admin-process.php
+'indicator' => ['enabled' => true], // false 移除指示器
+'mascot_menu' => true,              // false 不在吉祥物菜单中添加该项
+```

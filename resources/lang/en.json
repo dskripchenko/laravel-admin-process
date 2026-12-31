@@ -190,5 +190,9 @@
     "Таймеры срабатывают вовремя": "Timers fire on time",
     "Хранилище процессов не считает необработанные события": "The process store does not count waiting events",
     "Событий и эффектов, ждущих дольше :age: :count — работают ли воркеры очереди?": "Events and effects waiting longer than :age: :count — are the queue workers running?",
-    "Очереди процессов разбираются": "The process queues are being worked off"
+    "Очереди процессов разбираются": "The process queues are being worked off",
+    "Инцидентов нет": "No incidents",
+    "Ждут оператора: :count": "Waiting for an operator: :count",
+    "Открытые инциденты процессов": "Open process incidents",
+    "Ждут оператора": "Waiting for an operator"
 }

@@ -5,6 +5,25 @@ All notable changes to this project are documented here. The format follows
 adheres to [Semantic Versioning](https://semver.org/).
 
 
+## [Unreleased]
+
+### Added
+- **A top-bar indicator `admin.process`.** It counts the open incidents, the
+  instances that wait for an operator: a warning from
+  `admin-process.health.incidents.warning` of them, an error from
+  `health.incidents.failing`, the same thresholds as the health check. A click
+  leads to the incident list. Only people who hold
+  `admin.process.incidents.view` see it: everybody else is told `ok`, and the
+  engine is not asked for them. `admin-process.indicator.enabled` => false
+  removes it. Frontend plugins and the mascot hear it as `status:change`
+  (core 1.85).
+- **A shortcut in the menu of the mascot.** With
+  `dskripchenko/laravel-admin-mascot` installed, the pack adds "Waiting for an
+  operator" to its menu, for the people who hold
+  `admin.process.incidents.view`. `admin-process.mascot_menu` => false keeps it
+  out. The mascot is a `suggest` in `composer.json`, not a requirement: without
+  it nothing happens.
+
 ## [1.2.0] - 2026-11-01
 
 ### Added

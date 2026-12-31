@@ -6,6 +6,7 @@ namespace Dskripchenko\LaravelAdminProcess;
 
 use Dskripchenko\LaravelAdmin\Plugin\Concerns\RegistersAdminPlugin;
 use Dskripchenko\LaravelAdminHealth\HealthRegistry;
+use Dskripchenko\LaravelAdminProcess\Support\MascotShortcut;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -32,6 +33,8 @@ final class AdminProcessServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__.'/../config/admin-process.php' => config_path('admin-process.php'),
         ], 'admin-process-config');
+
+        MascotShortcut::register();
 
         // The engine's checks join laravel-admin-health when it is installed.
         if (class_exists(HealthRegistry::class) && config('admin-process.health.enabled', true)) {
