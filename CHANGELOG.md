@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-31
+
 ### Added
 - **A top-bar indicator `admin.process`.** It counts the open incidents, the
   instances that wait for an operator: a warning from
