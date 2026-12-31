@@ -13,6 +13,7 @@ use Dskripchenko\LaravelAdminProcess\Resources\ProcessIncidentResource;
 use Dskripchenko\LaravelAdminProcess\Resources\ProcessInstanceResource;
 use Dskripchenko\LaravelAdminProcess\Screens\ProcessDefinitionScreen;
 use Dskripchenko\LaravelAdminProcess\Screens\ProcessInstanceScreen;
+use Dskripchenko\LaravelAdminProcess\Status\ProcessIncidentsStatusIndicator;
 use Dskripchenko\LaravelAdminProcess\Widgets\ProcessOverviewWidget;
 
 final class AdminProcessPlugin implements AdminPlugin
@@ -35,6 +36,12 @@ final class AdminProcessPlugin implements AdminPlugin
         $admin->screen(ProcessInstanceScreen::class);
         $admin->screen(ProcessDefinitionScreen::class);
         $admin->widgets([ProcessOverviewWidget::class]);
+
+        // An instance that waits for a person is easy to miss: it does not fail
+        // loudly, it just stops.
+        if ((bool) config('admin-process.indicator.enabled', true)) {
+            $admin->statusIndicators([ProcessIncidentsStatusIndicator::class]);
+        }
 
         // Source strings: core translates them per request.
         $admin->permissions(ItemPermission::group('Процессы')

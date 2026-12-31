@@ -38,6 +38,30 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Top-bar indicator
+    |--------------------------------------------------------------------------
+    | The indicator `admin.process` shows the open incidents, the instances that
+    | wait for an operator: a warning from `health.incidents.warning` of them, an
+    | error from `health.incidents.failing`, the same thresholds as the health
+    | check. The panel hides it while there are none. Only people who hold
+    | admin.process.incidents.view see it. `enabled` => false removes it.
+    */
+    'indicator' => [
+        'enabled' => true,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Shortcut in the menu of the mascot
+    |--------------------------------------------------------------------------
+    | With dskripchenko/laravel-admin-mascot installed, the pack adds "Waiting
+    | for an operator" to the menu that opens when a person clicks the mascot.
+    | false keeps it out. Without the mascot this does nothing.
+    */
+    'mascot_menu' => true,
+
+    /*
+    |--------------------------------------------------------------------------
     | Health checks (with dskripchenko/laravel-admin-health installed)
     |--------------------------------------------------------------------------
     | process.incidents — open incidents: warning from `warning`, failing from

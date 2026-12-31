@@ -31,6 +31,7 @@ die Rollen, die sie brauchen – mehr Einrichtung gibt es nicht.
 | **Processes → Process incidents** | was eine Person braucht, offene zuerst; Auflösen mit Begründung. |
 | **Instanzseite** (`/screens/process-instance?id=…`) | das Diagramm mit der Position der Instanz, live per Polling, mit Drill-down in zusammengesetzte Zustände und Kindprozesse; worauf die Instanz wartet und ihre Timer; der Kontext; Effekte; Incidents und hängende Events; das Journal. |
 | **Dashboard** | laufende und angehaltene Instanzen, offene Incidents, überfällige Timer, hängende Effekte. |
+| **Obere Leiste** | der Indikator `admin.process` zählt die offenen Incidents, also die Instanzen, die auf eine Person warten; ein Klick führt zur Incident-Liste. Ist [das Maskottchen](https://github.com/dskripchenko/laravel-admin-mascot) installiert, kommt der Eintrag „Warten auf einen Bediener“ in sein Menü. |
 
 ## Berechtigungen
 

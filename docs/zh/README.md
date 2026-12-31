@@ -29,6 +29,7 @@ Provider 会自动注册。把权限授予需要它们的角色——这就是�
 | **Processes → Process incidents** | 需要人工处理的事项，未关闭的排在前面；填写原因后关闭。 |
 | **实例页面**（`/screens/process-instance?id=…`） | 标出实例位置的流程图，实时轮询，可深入复合状态和子流程；实例在等待什么以及它的定时器；上下文；effect；incident 和滞留事件；日志。 |
 | **仪表盘** | 运行中和已暂停的实例、未关闭的 incident、逾期定时器、滞留 effect。 |
+| **顶栏** | 指示器 `admin.process` 统计未关闭的 incident，即等待运维人员处理的实例；点击进入 incident 列表。若安装了[吉祥物](https://github.com/dskripchenko/laravel-admin-mascot)，其菜单中会出现“等待操作员”。 |
 
 ## 权限
 

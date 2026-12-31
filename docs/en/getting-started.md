@@ -59,3 +59,29 @@ return [
     'journal_limit' => 200, // latest journal entries on the page
 ];
 ```
+
+## 5. The top-bar indicator and the mascot
+
+An instance that waits for an operator is found only by somebody who looks. So
+the pack puts the open incidents in the top bar of the panel: a warning from
+`health.incidents.warning` of them (1 by default), an error from
+`health.incidents.failing` (10), the same thresholds as the health check. The
+panel hides the indicator while there are none. A click leads to **Process
+incidents**; resolving an incident removes it from the count.
+
+Only people who hold `admin.process.incidents.view` see it. Everybody else is
+told `ok`, and the engine is not asked for them.
+
+The key `admin.process` is what frontend plugins hear in the `status:change`
+event of the panel (core 1.85 or newer). With
+[the mascot](https://github.com/dskripchenko/laravel-admin-mascot) installed,
+the character wears a badge while the status is not `ok`, unless the
+administrator switched that reaction off, and the pack adds "Waiting for an
+operator" to the menu that opens on a click. The mascot is a suggestion in
+`composer.json`, not a requirement: without it nothing changes.
+
+```php
+// config/admin-process.php
+'indicator' => ['enabled' => true], // false removes the indicator
+'mascot_menu' => true,              // false keeps the item out of the mascot's menu
+```

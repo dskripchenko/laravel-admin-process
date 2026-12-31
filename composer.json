@@ -36,7 +36,8 @@
         "phpunit/phpunit": "^11.0 || ^12.0"
     },
     "suggest": {
-        "dskripchenko/laravel-admin-health": "The engine's health checks (incidents, unknown effects, overdue timers, standing queues) on its page"
+        "dskripchenko/laravel-admin-health": "The engine's health checks (incidents, unknown effects, overdue timers, standing queues) on its page",
+        "dskripchenko/laravel-admin-mascot": "Adds a shortcut to the incidents that wait for an operator in the menu of the mascot"
     },
     "autoload": {
         "psr-4": {

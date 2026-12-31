@@ -31,6 +31,7 @@ them — that is all the setup there is.
 | **Processes → Process incidents** | what needs a person, open first; resolve with a reason. |
 | **Instance page** (`/screens/process-instance?id=…`) | the diagram with the instance's position, polled live, with drill-down into compound states and child processes; what the instance waits for and its timers; the context; effects; incidents and stuck events; the journal. |
 | **Dashboard** | running and suspended instances, open incidents, overdue timers, stuck effects. |
+| **Top bar** | the indicator `admin.process` counts the open incidents, the instances that wait for an operator, and a click leads to the incident list. With [the mascot](https://github.com/dskripchenko/laravel-admin-mascot) installed, "Waiting for an operator" also joins its menu. |
 | **Health page** (with [laravel-admin-health](https://github.com/dskripchenko/laravel-admin-health)) | checks for open incidents, effects of unknown outcome, overdue timers and work the workers left standing. |
 
 ## Permissions
