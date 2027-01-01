@@ -156,6 +156,8 @@ class ProcessDefinitionScreen extends Screen
     /**
      * Instances per state at the level the user has drilled into.
      *
+     * The diagram polls it with positional `parameters`: [context], where the context holds `path`, `ref` and `instance`.
+     *
      * @param  array<string, mixed>  $context  {path, ref, instance}
      * @return array<string, mixed>
      */
@@ -175,6 +177,8 @@ class ProcessDefinitionScreen extends Screen
 
     /**
      * A switch on the diagram changed: the stage goes off or on everywhere.
+     *
+     * The diagram sends positional `parameters`: [change], where the change holds `kind` (node), `id`, `enabled` and `path`. It needs the permission to switch stages.
      *
      * @param  array<string, mixed>  $change  {kind, id, enabled, path}
      * @return array<string, mixed>
@@ -208,6 +212,8 @@ class ProcessDefinitionScreen extends Screen
     /**
      * The graph of a child process a state invokes, by its `name@version`.
      *
+     * The diagram asks with positional `parameters`: [ref, node].
+     *
      * @param  array<string, mixed>  $node
      * @return array<string, mixed>
      */
@@ -225,6 +231,14 @@ class ProcessDefinitionScreen extends Screen
     // Start -------------------------------------------------------------------
 
     /**
+     * Starts an instance of the process by hand.
+     *
+     * It needs the permission to start processes, and the process must be one that is started manually.
+     *
+     * @input string $definition_name The process.
+     * @input string ?$context The context of the start as a JSON object, empty by default.
+     * @input array ?$disabled The switchable stages to keep off in this run.
+     *
      * @param  array<string, mixed>  $state
      * @return array<string, mixed>
      */

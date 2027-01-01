@@ -359,6 +359,8 @@ class ProcessInstanceScreen extends Screen
     /**
      * The monitoring snapshot of the level the user has drilled into.
      *
+     * The diagram polls it with positional `parameters`: [context], where the context holds `path`, `ref` and `instance`.
+     *
      * @param  array<string, mixed>  $context  {path, ref, instance}
      * @return array<string, mixed>
      */
@@ -380,6 +382,8 @@ class ProcessInstanceScreen extends Screen
     /**
      * The graph of a child process a state invokes, by its `name@version`.
      *
+     * The diagram asks with positional `parameters`: [ref, node].
+     *
      * @param  array<string, mixed>  $node
      * @return array<string, mixed>
      */
@@ -396,6 +400,8 @@ class ProcessInstanceScreen extends Screen
 
     /**
      * The drawer's action: move the instance into the selected state.
+     *
+     * The drawer sends positional `parameters`: [selection], where the selection holds `kind` (node), `id`, `path` and `instance`.
      *
      * @param  array<string, mixed>  $selection  {kind, id, path, instance}
      * @return array<string, mixed>
@@ -415,19 +421,44 @@ class ProcessInstanceScreen extends Screen
 
     // Operator actions --------------------------------------------------------
 
-    /** @param array<string, mixed> $state */
+    /**
+     * Suspends the instance.
+     *
+     * @input string $instance_id The instance.
+     * @input string $reason Why the operator does it: required, it goes to the journal of the instance.
+     *
+     * @param  array<string, mixed>  $state
+     * @return array<string, mixed>
+     */
     public function suspend(array $state): array
     {
         return $this->operate($state, 'suspend', fn (Engine $e, string $id, Actor $by, string $r) => $e->suspend($id, $by, $r));
     }
 
-    /** @param array<string, mixed> $state */
+    /**
+     * Resumes a suspended instance.
+     *
+     * @input string $instance_id The instance.
+     * @input string $reason Why the operator does it: required, it goes to the journal of the instance.
+     *
+     * @param  array<string, mixed>  $state
+     * @return array<string, mixed>
+     */
     public function resume(array $state): array
     {
         return $this->operate($state, 'resume', fn (Engine $e, string $id, Actor $by, string $r) => $e->resume($id, $by, $r));
     }
 
-    /** @param array<string, mixed> $state */
+    /**
+     * Cancels the instance.
+     *
+     * @input string $instance_id The instance.
+     * @input string $reason Why the operator does it: required, it goes to the journal of the instance.
+     * @input boolean ?$compensate Compensate the stages that are done, false by default.
+     *
+     * @param  array<string, mixed>  $state
+     * @return array<string, mixed>
+     */
     public function cancel(array $state): array
     {
         $compensate = (bool) ($state['compensate'] ?? false);
@@ -435,7 +466,17 @@ class ProcessInstanceScreen extends Screen
         return $this->operate($state, 'cancel', fn (Engine $e, string $id, Actor $by, string $r) => $e->cancel($id, $by, $r, $compensate));
     }
 
-    /** @param array<string, mixed> $state */
+    /**
+     * Retries the elements of a running batch that did not succeed.
+     *
+     * @input string $instance_id The instance.
+     * @input string $reason Why the operator does it: required, it goes to the journal of the instance.
+     * @input string $batch The running batch of the instance.
+     * @input array ?$statuses The statuses of the elements to retry, failed and deferred by default.
+     *
+     * @param  array<string, mixed>  $state
+     * @return array<string, mixed>
+     */
     public function retryBatch(array $state): array
     {
         $batch = $this->batchOf($state);
@@ -444,7 +485,16 @@ class ProcessInstanceScreen extends Screen
         return $this->operate($state, 'retry_batch', fn (Engine $e, string $id, Actor $by, string $r) => $e->retryBatchItems($id, $batch, $by, $r, $statuses));
     }
 
-    /** @param array<string, mixed> $state */
+    /**
+     * Skips what is left of a running batch.
+     *
+     * @input string $instance_id The instance.
+     * @input string $reason Why the operator does it: required, it goes to the journal of the instance.
+     * @input string $batch The running batch of the instance.
+     *
+     * @param  array<string, mixed>  $state
+     * @return array<string, mixed>
+     */
     public function skipBatch(array $state): array
     {
         $batch = $this->batchOf($state);
@@ -452,7 +502,17 @@ class ProcessInstanceScreen extends Screen
         return $this->operate($state, 'skip_batch', fn (Engine $e, string $id, Actor $by, string $r) => $e->skipBatch($id, $batch, $by, $r));
     }
 
-    /** @param array<string, mixed> $state */
+    /**
+     * Retries an effect of the instance.
+     *
+     * @input string $instance_id The instance.
+     * @input string $reason Why the operator does it: required, it goes to the journal of the instance.
+     * @input string $effect The effect of the instance.
+     * @input boolean ?$confirm_unsafe Retry an effect whose outcome is unknown, it needs the permission to intervene. False by default.
+     *
+     * @param  array<string, mixed>  $state
+     * @return array<string, mixed>
+     */
     public function retryEffect(array $state): array
     {
         $effect = $this->effectOf($state);
@@ -464,7 +524,17 @@ class ProcessInstanceScreen extends Screen
         return $this->operate($state, 'retry_effect', fn (Engine $e, string $id, Actor $by, string $r) => $e->retryEffect($effect, $by, $r, $unsafe));
     }
 
-    /** @param array<string, mixed> $state */
+    /**
+     * Closes an open incident of the instance.
+     *
+     * @input string $instance_id The instance.
+     * @input string $reason Why the operator does it: required, it goes to the journal of the instance.
+     * @input string $incident The open incident of the instance.
+     * @input string ?$resolution How it was resolved, resolved by default.
+     *
+     * @param  array<string, mixed>  $state
+     * @return array<string, mixed>
+     */
     public function resolveIncident(array $state): array
     {
         $incident = (string) ($state['incident'] ?? '');
@@ -477,7 +547,16 @@ class ProcessInstanceScreen extends Screen
         return $this->operate($state, 'resolve_incident', fn (Engine $e, string $id, Actor $by, string $r) => $e->resolveIncident($incident, $by, $r, $resolution));
     }
 
-    /** @param array<string, mixed> $state */
+    /**
+     * Delivers a message of the instance inbox once more.
+     *
+     * @input string $instance_id The instance.
+     * @input string $reason Why the operator does it: required, it goes to the journal of the instance.
+     * @input integer $inbox The number of the inbox entry.
+     *
+     * @param  array<string, mixed>  $state
+     * @return array<string, mixed>
+     */
     public function redeliver(array $state): array
     {
         $inbox = (int) ($state['inbox'] ?? 0);
@@ -485,7 +564,18 @@ class ProcessInstanceScreen extends Screen
         return $this->operate($state, 'redeliver', fn (Engine $e, string $id, Actor $by, string $r) => $e->redeliver($id, $inbox, $by, $r));
     }
 
-    /** @param array<string, mixed> $state */
+    /**
+     * Moves the instance into a state of its process.
+     *
+     * @input string $instance_id The instance.
+     * @input string $reason Why the operator does it: required, it goes to the journal of the instance.
+     * @input string $state The state to move to.
+     * @input boolean ?$run_exit Run the exit actions of the states it leaves, true by default.
+     * @input boolean ?$run_entry Run the entry actions of the state it enters, true by default.
+     *
+     * @param  array<string, mixed>  $state
+     * @return array<string, mixed>
+     */
     public function transition(array $state): array
     {
         $target = (string) ($state['state'] ?? '');
@@ -496,7 +586,16 @@ class ProcessInstanceScreen extends Screen
         return $this->operate($state, 'transition', fn (Engine $e, string $id, Actor $by, string $r) => $e->transitionTo($id, [$target], $by, $r, $exit, $entry));
     }
 
-    /** @param array<string, mixed> $state */
+    /**
+     * Changes the context of the instance.
+     *
+     * @input string $instance_id The instance.
+     * @input string $reason Why the operator does it: required, it goes to the journal of the instance.
+     * @input string $patch A JSON object of top-level keys and their new values, or a JSON Patch list.
+     *
+     * @param  array<string, mixed>  $state
+     * @return array<string, mixed>
+     */
     public function patchContext(array $state): array
     {
         $patch = self::json($state['patch'] ?? '{}', __('Изменения'));
@@ -518,7 +617,19 @@ class ProcessInstanceScreen extends Screen
         return $this->operate($state, 'patch', fn (Engine $e, string $id, Actor $by, string $r) => $e->patchContext($id, $patch, $by, $r));
     }
 
-    /** @param array<string, mixed> $state */
+    /**
+     * Sets the outcome of an effect by hand.
+     *
+     * @input string $instance_id The instance.
+     * @input string $reason Why the operator does it: required, it goes to the journal of the instance.
+     * @input string $effect The effect of the instance.
+     * @input string ?$outcome How the effect ended, succeeded by default [succeeded, failed]
+     * @input string ?$result The result of the effect as JSON, null by default.
+     * @input string ?$code The error code of a failed outcome.
+     *
+     * @param  array<string, mixed>  $state
+     * @return array<string, mixed>
+     */
     public function resolveEffect(array $state): array
     {
         $effect = $this->effectOf($state);
@@ -529,7 +640,17 @@ class ProcessInstanceScreen extends Screen
         return $this->operate($state, 'resolve_effect', fn (Engine $e, string $id, Actor $by, string $r) => $e->resolveEffect($effect, $by, $r, $succeeded, $result, $code));
     }
 
-    /** @param array<string, mixed> $state */
+    /**
+     * Skips an effect: it counts as done with the result given.
+     *
+     * @input string $instance_id The instance.
+     * @input string $reason Why the operator does it: required, it goes to the journal of the instance.
+     * @input string $effect The effect of the instance.
+     * @input string ?$result The result of the effect as JSON, null by default.
+     *
+     * @param  array<string, mixed>  $state
+     * @return array<string, mixed>
+     */
     public function skipEffect(array $state): array
     {
         $effect = $this->effectOf($state);
