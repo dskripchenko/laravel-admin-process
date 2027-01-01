@@ -7,6 +7,20 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2027-01-01
+
+### Changed
+- **The commands of the screens are described in the API reference.** The
+  panel's `runMethod` used to say only that `method` is a string. Every
+  operator action of the instance page (suspend, resume, cancel, retry or skip
+  a batch, retry, resolve or skip an effect, close an incident, redeliver,
+  transition, patch the context) and the start of a process now carries its
+  summary and the keys it reads from `payload`, so the reference at `/api/doc`
+  lists them one by one. The callbacks of the diagram (`flowState`, `overview`,
+  `toggleSwitch`, `subprocess`, `moveHere`) say in their summary that the
+  diagram sends positional `parameters`. A test keeps it so:
+  `ScreenCommandSchema::undeclared()` is empty for both screens. No behaviour
+  changes. The pack requires core `^1.89`.
 ## [1.3.0] - 2026-12-31
 
 ### Added

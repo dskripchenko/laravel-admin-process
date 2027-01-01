@@ -24,7 +24,7 @@
     },
     "require": {
         "php": "^8.2",
-        "dskripchenko/laravel-admin": "^1.59",
+        "dskripchenko/laravel-admin": "^1.89",
         "dskripchenko/laravel-process-engine": "^1.2"
     },
     "require-dev": {
